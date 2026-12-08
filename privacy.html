@@ -38,12 +38,13 @@
 
   <h2>3. 상세 이미지 글자 읽기</h2>
   <p>사용자가 "눌러서 이미지 읽기" 배지를 누르면, 확장 프로그램은 보고 있는 상품 페이지에 있는 상세 이미지(쿠팡은 상품 사진 포함)를 그 쇼핑몰의 이미지 서버에서 받아, 확장 프로그램에 들어 있는 글자 인식 엔진(Tesseract.js)으로 <strong>사용자 기기 안에서</strong> 글자를 읽습니다. 이미지와 읽은 글자는 다른 서버로 보내지 않습니다.</p>
-  <p>이미지는 먼저 보고 있는 쇼핑몰 페이지 안에서, 사용자가 그 페이지에서 이미지를 볼 때와 같은 방식으로 받습니다. 네이버 이미지 서버(<code>*.pstatic.net</code>)와 컬리 이미지 서버(<code>*.kurly.com</code>)는 다른 사이트 페이지 안에서 받는 것을 허용하지 않는 경우가 있어, 그때에는 확장 프로그램이 같은 이미지 주소로 직접 요청합니다. 이 요청에는 쿠키 등 로그인 정보를 담지 않습니다.</p>
+  <p>이미지는 먼저 보고 있는 쇼핑몰 페이지 안에서, 사용자가 그 페이지에서 이미지를 볼 때와 같은 방식으로 받습니다. 쿠팡 이미지 서버(<code>*.coupangcdn.com</code>), 네이버 이미지 서버(<code>*.pstatic.net</code>), 컬리 이미지 서버(<code>*.kurly.com</code>)는 다른 사이트 페이지 안에서 받는 것을 허용하지 않는 경우가 있어, 그때에는 확장 프로그램이 같은 이미지 주소로 직접 요청합니다. 이 요청에는 쿠키 등 로그인 정보를 담지 않습니다.</p>
 
   <h2>4. 권한을 쓰는 이유</h2>
   <table>
     <tr><th><code>storage</code></th><td>2번의 원산지 결과를 기기에 저장하기 위해</td></tr>
     <tr><th><code>offscreen</code></th><td>글자 인식 엔진을 화면 없는 확장 프로그램 문서에서 실행하기 위해</td></tr>
+    <tr><th><code>https://*.coupangcdn.com/*</code></th><td>3번의 쿠팡 상세 이미지와 상품 사진을 받기 위해(쿠팡 페이지 안에서 받지 못할 때 직접)</td></tr>
     <tr><th><code>https://*.pstatic.net/*</code>, <code>https://*.kurly.com/*</code></th><td>3번에서 쇼핑몰 페이지 안에서 받지 못한 네이버·컬리 상세 이미지를 받기 위해</td></tr>
     <tr><th>각 쇼핑몰 상품·검색 페이지</th><td>상품의 필수 표기정보(상품정보 제공고시)를 읽고 상품명 옆에 배지를 표시하기 위해</td></tr>
   </table>
@@ -61,7 +62,7 @@
 
   <section class="en">
     <h2>Privacy Policy (English summary)</h2>
-    <p>Origin Badge does not collect, transmit, sell, or share any personal data. It stores only the origin result of products you have viewed (store and product ID, badge type and text, whether it came from image reading, and the time saved) in your browser's local extension storage, which is removed when the extension is uninstalled. It works on Coupang, Gmarket, Auction, SSG.COM, Kurly, 11st and Naver Smart Store. When you click the badge to read detail images, the images shown on the product page are downloaded from that store's image server (from within the page; for Naver <code>*.pstatic.net</code> and Kurly <code>*.kurly.com</code> images the extension may request them directly, without cookies) and read entirely on your device with the bundled Tesseract.js engine; neither the images nor the recognized text are sent anywhere. No analytics or advertising tools are used. This extension is not affiliated with or endorsed by any of these stores. Contact: <a href="https://github.com/seonhg/origin-badge-privacy/issues">GitHub Issues</a></p>
+    <p>Origin Badge does not collect, transmit, sell, or share any personal data. It stores only the origin result of products you have viewed (store and product ID, badge type and text, whether it came from image reading, and the time saved) in your browser's local extension storage, which is removed when the extension is uninstalled. It works on Coupang, Gmarket, Auction, SSG.COM, Kurly, 11st and Naver Smart Store. When you click the badge to read detail images, the images shown on the product page are downloaded from that store's image server (from within the page; for Coupang <code>*.coupangcdn.com</code>, Naver <code>*.pstatic.net</code> and Kurly <code>*.kurly.com</code> images the extension may request them directly, without cookies) and read entirely on your device with the bundled Tesseract.js engine; neither the images nor the recognized text are sent anywhere. No analytics or advertising tools are used. This extension is not affiliated with or endorsed by any of these stores. Contact: <a href="https://github.com/seonhg/origin-badge-privacy/issues">GitHub Issues</a></p>
   </section>
 </main>
 </body>
